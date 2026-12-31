@@ -70,6 +70,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
     <div class="actions">
       <a class="btn gold" href="{TW}" target="_blank" rel="noopener">Watch Awktober live</a>
       <a class="btn violet" href="{YT}" target="_blank" rel="noopener">Clips on YouTube</a>
+      <a class="btn violet" href="https://x.com/AwktoberClips" target="_blank" rel="noopener">X</a>
       <button class="btn ghost" id="fade" type="button">Fade</button>
     </div>
   </div>
