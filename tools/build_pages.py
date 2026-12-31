@@ -122,7 +122,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
   <button class="btn violet" id="more" type="button" hidden>Show more clips</button>
 </section>
 </main>
-{foot()}<script src="app.js?v=1" defer></script>
+{foot()}<script src="app.js?v=2" defer></script>
 <script src="game.js?v=1" defer></script>
 </body>
 </html>

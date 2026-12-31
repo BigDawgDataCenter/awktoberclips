@@ -21,6 +21,8 @@ class Site(unittest.TestCase):
         for js in ('app.js', 'game.js'):
             for i in re.findall(r"\$\('#([\w-]+)'\)", read(js)): self.assertIn(f'id="{i}"', html)
     def test_wall(self):
-        for c in json.loads(read('clips.json'))['clips']: self.assertRegex(c['id'], r'^[\w-]{11}$')
+        for c in json.loads(read('clips.json'))['clips']:
+            self.assertRegex(c['id'], r'^[\w-]{11}$')
+            if 'cover' in c: self.assertTrue(os.path.isfile(c['cover']))
 
 if __name__ == '__main__': unittest.main()

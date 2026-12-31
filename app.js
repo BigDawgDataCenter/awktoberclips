@@ -65,7 +65,7 @@
     l.setAttribute('aria-label', 'Play: ' + c.title);
     const plain = () => { if (!i.dataset.f) { i.dataset.f = 1; i.src = img(c.id, 'hqdefault'); } };
     i.alt = ''; i.loading = 'lazy'; i.onerror = plain; i.onload = () => { if (i.naturalWidth <= 200) plain(); };
-    i.src = img(c.id, 'oar2'); h.textContent = c.title; l.appendChild(i); a.append(l, h);
+    i.src = c.cover || img(c.id, 'oar2'); h.textContent = c.title; l.appendChild(i); a.append(l, h);
     l.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
