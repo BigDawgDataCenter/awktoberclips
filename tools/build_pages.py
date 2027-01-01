@@ -141,7 +141,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 <script src="app.js?v=4" defer></script>
 <script src="game.js?v=5" defer></script>
 <script src="bean.js?v=2" defer></script>
-<script src="clock.js?v=1" defer></script>
+<script src="clock.js?v=2" defer></script>
 </body>
 </html>
 ''')
