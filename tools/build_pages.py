@@ -38,7 +38,7 @@ def head(t,d,b='',csp=CSP):
 <meta name="theme-color" content="#1e0c1b">
 <link rel="icon" href="{b}assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}site.css?v=6">
+<link rel="stylesheet" href="{b}site.css?v=7">
 </head>
 '''
 def foot(b=''):
@@ -82,7 +82,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
       <a class="btn violet" href="https://x.com/AwktoberClips" target="_blank" rel="noopener">X</a>
       <button class="btn ghost" id="fade" type="button">Fade</button>
     </div>
-    <a class="livepill" id="livepill" href="#bean" hidden>Live now. The bean is furious.</a>
+    <a class="livepill" id="livepill" href="#bean" hidden>Live now. The bean is screaming.</a>
   </div>
 </header>
 <main>
@@ -140,7 +140,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 {foot()}<script src="hero.js?v=2" defer></script>
 <script src="app.js?v=4" defer></script>
 <script src="game.js?v=5" defer></script>
-<script src="bean.js?v=1" defer></script>
+<script src="bean.js?v=2" defer></script>
 </body>
 </html>
 ''')
@@ -155,7 +155,7 @@ open('privacy.html','w').write(head('Privacy · Awktober Clips','What this fan p
 <p>We read that log, 31 days back at most, to see what people like and who is trying to break in. We sort visits into kinds and look up which company's network they came from. We don't keep a copy of your address, unless we block it for trying to break in.</p>
 <p>No accounts, no cookies of ours, no ads. The game and the damage and healing numbers run on your device and send nothing anywhere.</p>
 <p>Clip pictures can come from YouTube, so Google can see that your browser asked for them. The video itself loads from YouTube only when you press play. That part is under Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
-<p>The front page asks Twitch whether Awktober is live, so Twitch's picture server sees your IP address and browser, like with any picture. While the stream is on, Awktober's stream loads in Twitch's own player once you scroll to it. Twitch can then set its own cookies and see that you're watching, under Twitch's <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener">privacy notice</a>. We get none of that. The angry bean is made up, and its typing never leaves your screen.</p>
+<p>The front page asks Twitch whether Awktober is live, so Twitch's picture server sees your IP address and browser, like with any picture. While the stream is on, Awktober's stream loads in Twitch's own player once you scroll to it. Twitch can then set its own cookies and see that you're watching, under Twitch's <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener">privacy notice</a>. We get none of that. The bean is made up, and its typing never leaves your screen.</p>
 <h2 id="research">When you comment: research</h2>
 <p><b>What it covers.</b> Comments on Awktober Clips posts, on YouTube, X and anywhere else we post clips, from December 31, 2026 on. Kind ones count as much as cruel ones. Awktober's own stream and chat are not part of it, and neither are emails to us.</p>
 <p><b>What happens today.</b> We read. Sometimes we take a screenshot of a comment to report it. No study is running, and we aren't collecting comments for one.</p>
