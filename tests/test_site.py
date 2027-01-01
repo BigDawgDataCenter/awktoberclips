@@ -10,7 +10,7 @@ class Site(unittest.TestCase):
         for page in PAGES:
             for url in re.findall(r'(?:href|src)="([^"]+)"', read(page)):
                 if re.match(r'https?:|mailto:|#', url): continue
-                path = url.split('?')[0].split('#')[0].replace('/awktoberclips/', '', 1)
+                path = url.split('?')[0].split('#')[0].lstrip('/')
                 self.assertTrue(os.path.exists(path or 'index.html'), (page, url))
     def test_nothing_inline(self):
         for page in PAGES:

@@ -9,7 +9,7 @@ GHOST='<svg class="ghost-doodle" viewBox="0 0 120 130" aria-hidden="true"><path 
 open('assets/icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 760 760">{mascot(False)}</svg>\n')
 M=f'<svg class="mascot" id="mascot" viewBox="20 -20 760 760" role="img" aria-label="A hand-drawn ghost in a black cap, glasses and a headset, with one purple and one gold hand">{mascot()}</svg>'
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'"
-U='https://bigdawgdatacenter.github.io/awktoberclips/'
+U='https://awktober.bigdaddydatacenter.com/'
 def head(t,d,b=''):
   return f'''<!DOCTYPE html>
 <html lang="en">
@@ -126,12 +126,12 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 </body>
 </html>
 ''')
-open('404.html','w').write(head('Page not found · Awktober Clips','That page is not here.','/awktoberclips/')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>This page used Fade</h1><p>It was here a second ago. It is somewhere behind the enemy team now.</p><p><a class="btn gold" href="/awktoberclips/">Back to the point</a></p></main>{foot('/awktoberclips/')}</body></html>
+open('404.html','w').write(head('Page not found · Awktober Clips','That page is not here.','/')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>This page used Fade</h1><p>It was here a second ago. It is somewhere behind the enemy team now.</p><p><a class="btn gold" href="/">Back to the point</a></p></main>{foot('/')}</body></html>
 ''')
 open('privacy.html','w').write(head('Privacy · Awktober Clips','What this fan page keeps about you: nothing.')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>Privacy</h1>
 <p>Last updated December 31, 2026</p>
 <p>This is a fan page for the <a href="{TW}" target="_blank" rel="noopener">Awktober</a> Twitch stream. Awktober does not run it.</p>
-<h2>This website</h2><p>No accounts, no cookies of ours, no ads and no tracking. The little game runs on your device and sends nothing anywhere. The site is hosted by GitHub Pages, which sees your address the way any web host does. Clip pictures come from YouTube, and a clip only loads from YouTube when you press play. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> covers that part.</p>
+<h2>This website</h2><p>No accounts, no cookies of ours, no ads and no tracking. The little game runs on your device and sends nothing anywhere. The site is hosted by GitHub Pages behind Cloudflare, and both see your address the way any web host does. Clip pictures come from YouTube, and a clip only loads from YouTube when you press play. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> covers that part.</p>
 <h2>The clips</h2><p>Clips come from the public stream and public Twitch clips. If you are in one and want it gone, or if you are Awktober and just don't like it, write to <a href="mailto:awktoberclips@gmail.com">awktoberclips@gmail.com</a> and it comes down.</p>
 <h2>Changes</h2><p>If any of this changes, this page and the date above change too.</p></main>{foot()}</body></html>
 ''')
