@@ -1,4 +1,6 @@
-import re
+import re, sys
+sys.path.insert(0, 'tools')
+import bean
 g=["1111111111111111","1111111111111111","0112211101122111","0112111101121111","0111111001111110","0011110000111100"]
 px=''.join(f'<rect x="{x*10}" y="{y*10}" width="10.3" height="10.3" fill="{"#fff" if c=="2" else "#0b0712"}"/>' for y,r in enumerate(g) for x,c in enumerate(r) if c!='0')
 # The mascot is art/ghost.svg (the picked logo, 12/31). The pixel shades of the Fade button sit on top of it.
@@ -12,12 +14,14 @@ open('assets/icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" view
 M=f'<svg class="mascot" id="mascot" viewBox="20 -20 760 760" role="img" aria-label="A hand-drawn ghost in a black cap, glasses and a headset, with one purple and one gold hand">{mascot()}</svg>'
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'"
 U='https://awktober.bigdaddydatacenter.com/'
-def head(t,d,b=''):
+# Only the front page may show Twitch's player and ask Twitch whether the channel is live (bean.js).
+CSP_HOME=CSP.replace("connect-src 'self'","connect-src 'self' https://static-cdn.jtvnw.net").replace('youtube-nocookie.com','youtube-nocookie.com https://player.twitch.tv')
+def head(t,d,b='',csp=CSP):
   return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{d}">
@@ -34,7 +38,7 @@ def head(t,d,b=''):
 <meta name="theme-color" content="#1e0c1b">
 <link rel="icon" href="{b}assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}site.css?v=5">
+<link rel="stylesheet" href="{b}site.css?v=6">
 </head>
 '''
 def foot(b=''):
@@ -57,7 +61,7 @@ kit=[('heal','Biotic Grasp','Left hand heals. Right hand has its own plans. Gues
 ('fade','Guitar Hero','On the hardest setting. For relaxation. Moira was apparently not enough finger work.'),
 ('ult','The black cap','Equipped every match. Stats unknown. Do not unequip.')]
 kh=''.join(f'<li class="{c}"><h3>{n}</h3><p>{t}</p></li>' for c,n,t in kit)
-open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Awktober, the #1 Moira. Clips made with love, and a road to Champion.')+f'''<body>
+open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Awktober, the #1 Moira. Clips made with love, and a road to Champion.',csp=CSP_HOME)+f'''<body>
 <a class="skip" href="#clips">Skip to clips</a>
 <div class="strip">FAN PAGE <span>made with love, not run by Awktober</span></div>
 <header class="hero">
@@ -78,10 +82,11 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
       <a class="btn violet" href="https://x.com/AwktoberClips" target="_blank" rel="noopener">X</a>
       <button class="btn ghost" id="fade" type="button">Fade</button>
     </div>
+    <a class="livepill" id="livepill" href="#bean" hidden>Live now. The bean is furious.</a>
   </div>
 </header>
 <main>
-<section class="letter" aria-labelledby="l"><div class="note">
+{bean.scene(TW)}<section class="letter" aria-labelledby="l"><div class="note">
   <h2 id="l">Dear Awktober,</h2>
   <p>You queue up. It goes badly. You say you're done. Then you queue again. That last part is why this page exists.</p>
   <p>“Overwatch. Rage. Repeat.” You wrote that. We're just here for the repeat.</p>
@@ -135,13 +140,14 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 {foot()}<script src="hero.js?v=2" defer></script>
 <script src="app.js?v=4" defer></script>
 <script src="game.js?v=5" defer></script>
+<script src="bean.js?v=1" defer></script>
 </body>
 </html>
 ''')
 open('404.html','w').write(head('Page not found · Awktober Clips','That page is not here.','/')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>This page used Fade</h1><p>It was here a second ago. It is somewhere behind the enemy team now.</p><p><a class="btn gold" href="/">Back to the point</a></p></main>{foot('/')}</body></html>
 ''')
 open('privacy.html','w').write(head('Privacy · Awktober Clips','What this fan page sees when you visit or comment, in plain words.')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>Privacy</h1>
-<p>Last updated December 31, 2026</p>
+<p>Last updated January 1, 2027</p>
 <p class="big">Nothing you post on our channels is private. We read everything. We probably won't use your comment for research, but we might, and either way you're somewhere in the matrix now.</p>
 <p>This comes from the fan page, not from <a href="{TW}" target="_blank" rel="noopener">Awktober</a>. Awktober doesn't run this page, doesn't see any of this from us and has nothing to do with the research part.</p>
 <h2>When you visit this site</h2>
@@ -149,6 +155,7 @@ open('privacy.html','w').write(head('Privacy · Awktober Clips','What this fan p
 <p>We read that log, 31 days back at most, to see what people like and who is trying to break in. We sort visits into kinds and look up which company's network they came from. We don't keep a copy of your address, unless we block it for trying to break in.</p>
 <p>No accounts, no cookies of ours, no ads. The game and the damage and healing numbers run on your device and send nothing anywhere.</p>
 <p>Clip pictures can come from YouTube, so Google can see that your browser asked for them. The video itself loads from YouTube only when you press play. That part is under Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+<p>The front page asks Twitch whether Awktober is live, so Twitch's picture server sees your IP address and browser, like with any picture. While the stream is on, Awktober's stream loads in Twitch's own player once you scroll to it. Twitch can then set its own cookies and see that you're watching, under Twitch's <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener">privacy notice</a>. We get none of that. The angry bean is made up, and its typing never leaves your screen.</p>
 <h2 id="research">When you comment: research</h2>
 <p><b>What it covers.</b> Comments on Awktober Clips posts, on YouTube, X and anywhere else we post clips, from December 31, 2026 on. Kind ones count as much as cruel ones. Awktober's own stream and chat are not part of it, and neither are emails to us.</p>
 <p><b>What happens today.</b> We read. Sometimes we take a screenshot of a comment to report it. No study is running, and we aren't collecting comments for one.</p>

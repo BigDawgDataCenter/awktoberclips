@@ -18,7 +18,7 @@ class Site(unittest.TestCase):
             self.assertIn('FAN PAGE', read(page))
     def test_ids_the_scripts_use(self):
         html = read('index.html')
-        for js in ('app.js', 'game.js'):
+        for js in ('app.js', 'game.js', 'bean.js'):
             for i in re.findall(r"\$\('#([\w-]+)'\)", read(js)): self.assertIn(f'id="{i}"', html)
     def test_wall(self):
         for c in json.loads(read('clips.json'))['clips']:
