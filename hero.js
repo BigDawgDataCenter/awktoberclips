@@ -79,9 +79,11 @@ void main(){
   gl_FragColor=vec4(c+(h1(gl_FragCoord.xy)-.5)/200.,1.);
 }`;
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+  const u = {};
+  function build() {
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -92,7 +94,10 @@ void main(){
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 128, 128, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, noise);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  const u = {}; ['R', 'S', 'T', 'B', 'A', 'K', 'P', 'O1', 'O2', 'H'].forEach(k => { u[k] = gl.getUniformLocation(pr, k); });
+  ['R', 'S', 'T', 'B', 'A', 'K', 'P', 'O1', 'O2', 'H'].forEach(k => { u[k] = gl.getUniformLocation(pr, k); });
+  return true;
+  }
+  if (!build()) return;
 
   // everything below thinks in "units": 700 css pixels, middle of the hero = 0,0, up = plus
   const U = 700; let W = 1, H = 1, q = 1, rest = [[0, 0], [0, 0]];
@@ -164,7 +169,10 @@ void main(){
 
   size(); home(); draw(); hero.classList.add('live');
   if (document.fonts) document.fonts.ready.then(() => { size(); home(); draw(); });
-  let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { size(); if (still) home(); draw(); }, 120); });
+  let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => {
+    // phones fire this every time the address bar slides away; the top itself has not changed then
+    const r = hero.getBoundingClientRect(); if (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
+    size(); if (still) home(); draw(); }, 120); });
   if (still) return;
   hero.classList.add('moves');
 
@@ -183,17 +191,25 @@ void main(){
     b.fx = b.x; b.fy = b.y; b.tx = z[0]; b.ty = z[1]; b.s = 1; b.fly = .3;
   });
 
-  let raf = 0, last = 0, seen = true, slow = 0, count = 0;
+  let raf = 0, last = 0, seen = true, lost = false, slow = 0, count = 0, was = 0;
+  function pace(ms) {
+    if (was < 0) return;
+    // fewer pixels did not make it faster (a phone in battery saving mode runs at 30 on purpose): back to sharp, and leave it
+    if (was && ms > was * .93 && ms < 36) { q = 1; was = -1; size(); return; }
+    if (ms > 22 && q > .45) { was = ms; q *= .8; size(); } else was = 0;
+  }
   function tick(now) {
     raf = requestAnimationFrame(tick);
     const ms = now - last; last = now; if (ms <= 0) return;
     // too heavy for this device: draw fewer pixels, never fewer frames
-    if (ms < 250) { slow += ms; if (++count === 40) { if (slow / count > 22 && q > .45) { q *= .8; size(); } slow = count = 0; } }
+    if (ms < 250) { slow += ms; if (++count === 40) { pace(slow / count); slow = count = 0; } }
     step(Math.min(.05, ms / 1000)); draw();
   }
-  const wake = () => { const go = seen && !document.hidden; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const wake = () => { const go = seen && !lost && !document.hidden; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
   new IntersectionObserver(x => { seen = x[0].isIntersecting; wake(); }).observe(hero);
   document.addEventListener('visibilitychange', wake);
-  cv.addEventListener('webglcontextlost', () => { hero.classList.remove('live', 'moves'); seen = false; wake(); });
+  // phones take the drawing away while the page is in the background, and give it back later
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; hero.classList.remove('live', 'moves'); wake(); });
+  cv.addEventListener('webglcontextrestored', () => { if (!build()) return; lost = false; size(); draw(); hero.classList.add('live', 'moves'); wake(); });
   wake();
 })();

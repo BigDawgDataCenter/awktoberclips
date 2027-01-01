@@ -3,8 +3,10 @@ g=["1111111111111111","1111111111111111","0112211101122111","0112111101121111","
 px=''.join(f'<rect x="{x*10}" y="{y*10}" width="10.3" height="10.3" fill="{"#fff" if c=="2" else "#0b0712"}"/>' for y,r in enumerate(g) for x,c in enumerate(r) if c!='0')
 # The mascot is art/ghost.svg (the picked logo, 12/31). The pixel shades of the Fade button sit on top of it.
 ghost=re.search(r'<svg[^>]*>(.*)</svg>',open('art/ghost.svg').read(),re.S).group(1)
+# On the page the ghost is assets/ghost.webp (art/ghost.svg drawn once at 1140 px): phones would redraw its paint filters on every frame.
+pic='<image href="assets/ghost.webp" x="20" y="-20" width="760" height="760"/>'
 def mascot(shades=True):
-  return ghost+(f'<g class="shades"><g transform="translate(252,290) rotate(-4 140 50) scale(1.8)">{px}</g></g>' if shades else '')
+  return (pic if shades else ghost)+(f'<g class="shades"><g transform="translate(252,290) rotate(-4 140 50) scale(1.8)">{px}</g></g>' if shades else '')
 GHOST='<div class="doodle"><svg class="ghost-doodle" viewBox="0 -22 172 146" aria-hidden="true"><path d="M20 118 C16 70 14 12 62 10 C108 12 104 70 102 116 Q90 100 80 117 Q70 102 58 118 Q46 101 38 118 Q30 106 20 118Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M46 44 v12 M74 43 v12 M44 72 Q60 88 78 70" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M101 74 Q118 84 134 76" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M129 44 L150 43 L152 92 Q140 97 128 92Z" fill="#ffe2b0" stroke="#3b1630" stroke-width="3" stroke-linejoin="round"/><path d="M131 46 q1 15 6 11 q3 -4 4 -12" fill="#fff6e2"/><path d="M140 43 v-7" stroke="#3b1630" stroke-width="3.5"/><g class="flame"><path d="M140 38 C126 30 131 14 142 -4 C146 12 156 24 140 38Z" fill="#ff9440"/><path d="M140 37 C133 31 137 22 141 13 C144 22 149 30 140 37Z" fill="#ffe27a"/></g></svg></div>'
 open('assets/icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 760 760">{mascot(False)}</svg>\n')
 M=f'<svg class="mascot" id="mascot" viewBox="20 -20 760 760" role="img" aria-label="A hand-drawn ghost in a black cap, glasses and a headset, with one purple and one gold hand">{mascot()}</svg>'
@@ -32,7 +34,7 @@ def head(t,d,b=''):
 <meta name="theme-color" content="#1e0c1b">
 <link rel="icon" href="{b}assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}site.css?v=4">
+<link rel="stylesheet" href="{b}site.css?v=5">
 </head>
 '''
 def foot(b=''):
@@ -130,9 +132,9 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 </div></section>
 
 </main>
-{foot()}<script src="hero.js?v=1" defer></script>
+{foot()}<script src="hero.js?v=2" defer></script>
 <script src="app.js?v=4" defer></script>
-<script src="game.js?v=4" defer></script>
+<script src="game.js?v=5" defer></script>
 </body>
 </html>
 ''')

@@ -164,7 +164,11 @@
 
   go.addEventListener('click', start);
   const act = { dmg: () => throwOrb('dmg'), heal: () => throwOrb('heal'), fade, ult };
-  for (const k in K) K[k].addEventListener('click', act[k]);
+  // pointerdown, so a second finger can throw while the first one steers; click stays for keyboards and screen readers
+  for (const k in K) {
+    K[k].addEventListener('pointerdown', e => { if (e.button === 0) act[k](); });
+    K[k].addEventListener('click', e => { if (e.detail === 0) act[k](); });
+  }
   const aim = e => { if (!S) return; const r = cv.getBoundingClientRect(); S.aim.x = e.clientX - r.left; S.aim.y = e.clientY - r.top; };
   cv.addEventListener('pointerdown', aim); cv.addEventListener('pointermove', aim);
   const MAP = { 1: 'dmg', 2: 'heal', Shift: 'fade', q: 'ult' };
