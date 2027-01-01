@@ -15,7 +15,7 @@ M=f'<svg class="mascot" id="mascot" viewBox="20 -20 760 760" role="img" aria-lab
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'"
 U='https://awktober.bigdaddydatacenter.com/'
 # Only the front page may show Twitch's player and ask Twitch whether the channel is live (bean.js).
-CSP_HOME=CSP.replace("connect-src 'self'","connect-src 'self' https://static-cdn.jtvnw.net").replace('youtube-nocookie.com','youtube-nocookie.com https://player.twitch.tv')
+CSP_HOME=CSP.replace("connect-src 'self'","connect-src 'self' https://pausebreak-control.tyler-b26.workers.dev https://static-cdn.jtvnw.net").replace('youtube-nocookie.com','youtube-nocookie.com https://player.twitch.tv')
 def head(t,d,b='',csp=CSP):
   return f'''<!DOCTYPE html>
 <html lang="en">
@@ -141,6 +141,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 <script src="app.js?v=4" defer></script>
 <script src="game.js?v=5" defer></script>
 <script src="bean.js?v=2" defer></script>
+<script src="clock.js?v=1" defer></script>
 </body>
 </html>
 ''')
