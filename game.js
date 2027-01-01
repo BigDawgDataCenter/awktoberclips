@@ -95,6 +95,13 @@
     g.bezierCurveTo(x + s * .9, y - s * 1.3, x + s * 1.7, y - s * .1, x, y + s); g.fillStyle = fill; g.fill();
     g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
   }
+  function ghost(x, y) {
+    g.lineWidth = 9; g.lineCap = 'round'; g.strokeStyle = '#9a4dff'; g.beginPath(); g.moveTo(x - 17, y + 10); g.quadraticCurveTo(x - 29, y + 9, x - 31, y - 2); g.stroke();
+    g.strokeStyle = '#ffd23f'; g.beginPath(); g.moveTo(x + 17, y + 10); g.quadraticCurveTo(x + 29, y + 9, x + 31, y - 2); g.stroke(); g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(x - 20, y + 25); g.lineTo(x - 20, y - 8); g.arc(x, y - 8, 20, Math.PI, 0); g.lineTo(x + 20, y + 25);
+    for (let i = 0; i < 4; i++) g.quadraticCurveTo(x + 15 - i * 10, y + 15, x + 10 - i * 10, y + 25);
+    g.closePath(); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#160b2c'; g.lineWidth = 2.5; g.stroke();
+  }
   // The fourth teammate is the mannequin: takes the hits, never asks for anything.
   function bust(x, y, dead) {
     g.fillStyle = dead ? '#777' : '#e2b594'; g.strokeStyle = '#fff'; g.lineWidth = 3;
@@ -132,7 +139,7 @@
       if (!m.dead) { bar(m.x, m.y + 20, m.hp, m.hp < 45 ? '#ff5470' : '#ffd23f'); if (m.ask) say(m.line, m.x, m.y - 26); }
     });
     g.globalAlpha = S.fade ? .3 : 1; const { x, y } = S.me;
-    heart(x, y, 21, '#e8246a'); g.strokeStyle = '#0b0712'; g.lineWidth = 2.5; g.strokeRect(x - 14, y - 7, 11, 8); g.strokeRect(x + 3, y - 7, 11, 8);
+    ghost(x, y); g.strokeStyle = '#0b0712'; g.lineWidth = 2.5; g.strokeRect(x - 14, y - 7, 11, 8); g.strokeRect(x + 3, y - 7, 11, 8);
     g.fillStyle = '#17151d'; g.fillRect(x - 27, y - 12, 7, 16); g.fillRect(x + 20, y - 12, 7, 16);
     g.fillStyle = '#17151d'; g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y - 13, 19, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
     g.beginPath(); g.rect(x - 24, y - 16, 48, 6); g.fill(); g.stroke(); g.globalAlpha = 1;

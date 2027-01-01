@@ -1,14 +1,13 @@
+import re
 g=["1111111111111111","1111111111111111","0112211101122111","0112111101121111","0111111001111110","0011110000111100"]
 px=''.join(f'<rect x="{x*10}" y="{y*10}" width="10.3" height="10.3" fill="{"#fff" if c=="2" else "#0b0712"}"/>' for y,r in enumerate(g) for x,c in enumerate(r) if c!='0')
-cap='<g transform="translate(100,5) scale(.8) translate(-100,-20)"><path d="M10 52 C6 -4 42 -40 100 -40 C158 -40 194 -4 190 52 C150 30 50 30 10 52Z" fill="#17151d" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M100 -36 C78 -20 70 8 70 32 M100 -36 C122 -20 130 8 130 32" fill="none" stroke="#454150" stroke-width="4" stroke-linecap="round"/><path d="M12 50 C50 22 150 22 188 50 C202 58 206 68 198 74 C150 48 50 48 2 74 C-6 68 -2 58 12 50Z" fill="#2b2833" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>'
-band='<path d="M6 82 C-14 -22 40 -64 100 -64 C160 -64 214 -22 194 82" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M6 82 C-14 -22 40 -64 100 -64 C160 -64 214 -22 194 82" fill="none" stroke="#17151d" stroke-width="12" stroke-linecap="round"/>'
-cups=''.join(f'<rect x="{x}" y="50" width="30" height="58" rx="13" fill="#17151d" stroke="#fff" stroke-width="7"/><path d="M{x+15} 66 V92" stroke="#454150" stroke-width="5" stroke-linecap="round"/>' for x in (-12,182))
-specs='<g fill="#fff" fill-opacity=".34" stroke="#0b0712" stroke-width="7"><rect x="38" y="64" width="54" height="38" rx="12"/><rect x="108" y="64" width="54" height="38" rx="12"/><path d="M92 78 Q100 72 108 78 M38 76 L20 72 M162 76 L180 72" fill="none"/></g><circle cx="67" cy="84" r="7" fill="#0b0712"/><circle cx="133" cy="84" r="7" fill="#0b0712"/>'
-def heart(shades=True):
-  return f'''<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3c"/><stop offset="1" stop-color="#e8246a"/></linearGradient></defs>{band}<path d="M100 182 C20 122 8 92 8 60 C8 28 32 8 58 8 C78 8 92 14 100 22 C108 14 122 8 142 8 C168 8 192 28 192 60 C192 92 180 122 100 182Z" fill="url(#hg)" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>{specs}<path d="M82 128 Q102 143 121 124" fill="none" stroke="#0b0712" stroke-width="7" stroke-linecap="round"/>{cap}{cups}'''+(f'<g class="shades"><g transform="translate(14,58) rotate(-4 80 30) scale(1.075)">{px}</g></g>' if shades else '')
+# The mascot is art/ghost.svg (the picked logo, 12/31). The pixel shades of the Fade button sit on top of it.
+ghost=re.search(r'<svg[^>]*>(.*)</svg>',open('art/ghost.svg').read(),re.S).group(1)
+def mascot(shades=True):
+  return ghost+(f'<g class="shades"><g transform="translate(252,290) rotate(-4 140 50) scale(1.8)">{px}</g></g>' if shades else '')
 GHOST='<svg class="ghost-doodle" viewBox="0 0 120 130" aria-hidden="true"><path d="M20 118 C16 70 14 12 62 10 C108 12 104 70 102 116 Q90 100 80 117 Q70 102 58 118 Q46 101 38 118 Q30 106 20 118Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M46 44 v12 M74 43 v12 M44 72 Q60 88 78 70" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>'
-open('assets/icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -84 248 280">{heart(False)}</svg>\n')
-M=f'<svg class="mascot" id="mascot" viewBox="-24 -84 248 280" role="img" aria-label="A heart in a black cap, glasses and a headset">{heart()}</svg>'
+open('assets/icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 760 760">{mascot(False)}</svg>\n')
+M=f'<svg class="mascot" id="mascot" viewBox="20 -20 760 760" role="img" aria-label="A hand-drawn ghost in a black cap, glasses and a headset, with one purple and one gold hand">{mascot()}</svg>'
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'"
 U='https://bigdawgdatacenter.github.io/awktoberclips/'
 def head(t,d,b=''):
@@ -24,16 +23,16 @@ def head(t,d,b=''):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{U}">
-<meta property="og:image" content="{U}og-image.jpg">
+<meta property="og:image" content="{U}og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Awktober Clips, a fan page made with love">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only dark">
 <meta name="theme-color" content="#160b2c">
-<link rel="icon" href="{b}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{b}assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}site.css?v=1">
+<link rel="stylesheet" href="{b}site.css?v=2">
 </head>
 '''
 def foot(b=''):
@@ -123,7 +122,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 </section>
 </main>
 {foot()}<script src="app.js?v=2" defer></script>
-<script src="game.js?v=1" defer></script>
+<script src="game.js?v=2" defer></script>
 </body>
 </html>
 ''')
