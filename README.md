@@ -6,3 +6,4 @@ A fan page, made with love. Live at https://awktober.bigdaddydatacenter.com/
 - Cover card for a clip: put `covers/<video id>.jpg` (9:16) in the repo and add `"cover": "covers/<video id>.jpg"` to its line in `clips.json`. Without one the wall shows the YouTube picture.
 - No scripts or styles inside pages (the browser rules in each page forbid them).
 - Overwatch facts were checked on 12/31/2026: nine ranks (Emerald came in August 2026), perk names from Blizzard's Moira page.
+- Dark is the only look: no light mode, no switch, no light sections, whatever the visitor's device is set to. Warm dark (plum, amber), never flat black or gray.

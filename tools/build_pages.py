@@ -5,7 +5,7 @@ px=''.join(f'<rect x="{x*10}" y="{y*10}" width="10.3" height="10.3" fill="{"#fff
 ghost=re.search(r'<svg[^>]*>(.*)</svg>',open('art/ghost.svg').read(),re.S).group(1)
 def mascot(shades=True):
   return ghost+(f'<g class="shades"><g transform="translate(252,290) rotate(-4 140 50) scale(1.8)">{px}</g></g>' if shades else '')
-GHOST='<svg class="ghost-doodle" viewBox="0 0 120 130" aria-hidden="true"><path d="M20 118 C16 70 14 12 62 10 C108 12 104 70 102 116 Q90 100 80 117 Q70 102 58 118 Q46 101 38 118 Q30 106 20 118Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M46 44 v12 M74 43 v12 M44 72 Q60 88 78 70" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>'
+GHOST='<div class="doodle"><svg class="ghost-doodle" viewBox="0 -22 172 146" aria-hidden="true"><path d="M20 118 C16 70 14 12 62 10 C108 12 104 70 102 116 Q90 100 80 117 Q70 102 58 118 Q46 101 38 118 Q30 106 20 118Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M46 44 v12 M74 43 v12 M44 72 Q60 88 78 70" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M101 74 Q118 84 134 76" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M129 44 L150 43 L152 92 Q140 97 128 92Z" fill="#ffe2b0" stroke="#3b1630" stroke-width="3" stroke-linejoin="round"/><path d="M131 46 q1 15 6 11 q3 -4 4 -12" fill="#fff6e2"/><path d="M140 43 v-7" stroke="#3b1630" stroke-width="3.5"/><g class="flame"><path d="M140 38 C126 30 131 14 142 -4 C146 12 156 24 140 38Z" fill="#ff9440"/><path d="M140 37 C133 31 137 22 141 13 C144 22 149 30 140 37Z" fill="#ffe27a"/></g></svg></div>'
 open('assets/icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 760 760">{mascot(False)}</svg>\n')
 M=f'<svg class="mascot" id="mascot" viewBox="20 -20 760 760" role="img" aria-label="A hand-drawn ghost in a black cap, glasses and a headset, with one purple and one gold hand">{mascot()}</svg>'
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -29,10 +29,10 @@ def head(t,d,b=''):
 <meta property="og:image:alt" content="Awktober Clips, a fan page made with love">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only dark">
-<meta name="theme-color" content="#160b2c">
+<meta name="theme-color" content="#1e0c1b">
 <link rel="icon" href="{b}assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}site.css?v=2">
+<link rel="stylesheet" href="{b}site.css?v=3">
 </head>
 '''
 def foot(b=''):
@@ -84,6 +84,16 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
   {GHOST}
 </div></section>
 
+<section class="wrap clips" id="clips" aria-labelledby="cl">
+  <div>
+    <h2 id="cl">The clips</h2>
+    <p>Small pieces of very long nights. New ones land here and on YouTube at the same time.</p>
+    <a class="btn violet" href="{YT}" target="_blank" rel="noopener">All of them on YouTube</a>
+  </div>
+  <div id="wall"><p class="soon">The first clip is still charging. It lands here and on <a href="{YT}" target="_blank" rel="noopener">YouTube</a> at the same time.</p></div>
+  <button class="btn violet" id="more" type="button" hidden>Show more clips</button>
+</section>
+
 <section class="road" aria-labelledby="r"><div class="wrap">
   <h2 id="r">Road to Champion</h2>
   <p class="big">“I'm either hitting GM again or <s>Diamond</s> Bronze.”</p>
@@ -115,14 +125,9 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
   <ul>{kh}</ul>
 </div></section>
 
-<section class="wrap clips" id="clips" aria-labelledby="cl">
-  <h2 id="cl">The clips</h2>
-  <div id="wall"><p class="soon">The first clip is still charging. It lands here and on <a href="{YT}" target="_blank" rel="noopener">YouTube</a> at the same time.</p></div>
-  <button class="btn violet" id="more" type="button" hidden>Show more clips</button>
-</section>
 </main>
-{foot()}<script src="app.js?v=2" defer></script>
-<script src="game.js?v=2" defer></script>
+{foot()}<script src="app.js?v=3" defer></script>
+<script src="game.js?v=3" defer></script>
 </body>
 </html>
 ''')

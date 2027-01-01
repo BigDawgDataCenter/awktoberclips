@@ -135,7 +135,7 @@
       bar(f.x, f.y + 22, f.hp, '#ff5470'); if (f.say) say('another Doomfist', f.x, f.y - 30);
     });
     S.team.forEach((m, i) => {
-      g.globalAlpha = m.dead ? .22 : 1; if (i === 3) bust(m.x, m.y, m.dead); else heart(m.x, m.y, 15, m.dead ? '#777' : '#35b4ff'); g.globalAlpha = 1;
+      g.globalAlpha = m.dead ? .22 : 1; if (i === 3) bust(m.x, m.y, m.dead); else heart(m.x, m.y, 15, m.dead ? '#777' : '#ff9fb0'); g.globalAlpha = 1;
       if (!m.dead) { bar(m.x, m.y + 20, m.hp, m.hp < 45 ? '#ff5470' : '#ffd23f'); if (m.ask) say(m.line, m.x, m.y - 26); }
     });
     g.globalAlpha = S.fade ? .3 : 1; const { x, y } = S.me;
