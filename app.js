@@ -62,7 +62,7 @@
   function card(c) {
     const a = document.createElement('article'), l = document.createElement('a'), i = new Image(), h = document.createElement('h3');
     a.className = 'clip'; l.className = 'shot'; l.href = 'https://www.youtube.com/shorts/' + c.id; l.target = '_blank'; l.rel = 'noopener';
-    l.setAttribute('aria-label', 'Play: ' + c.title);
+    l.setAttribute('aria-label', 'Play: ' + (c.title.replace(/[\s\u3164\u2800]/g, '') ? c.title : 'a clip with no title'));
     const plain = () => { if (!i.dataset.f) { i.dataset.f = 1; i.src = img(c.id, 'hqdefault'); } };
     i.alt = ''; i.loading = 'lazy'; i.onerror = plain; i.onload = () => { if (i.naturalWidth <= 200) plain(); };
     i.src = c.cover || img(c.id, 'oar2'); h.textContent = c.title; l.appendChild(i); a.append(l, h);

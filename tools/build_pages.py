@@ -131,7 +131,7 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 
 </main>
 {foot()}<script src="hero.js?v=1" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 <script src="game.js?v=4" defer></script>
 </body>
 </html>
