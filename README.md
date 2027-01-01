@@ -7,3 +7,5 @@ A fan page, made with love. Live at https://awktober.bigdaddydatacenter.com/
 - No scripts or styles inside pages (the browser rules in each page forbid them).
 - Overwatch facts were checked on 12/31/2026: nine ranks (Emerald came in August 2026), perk names from Blizzard's Moira page.
 - Dark is the only look: no light mode, no switch, no light sections, whatever the visitor's device is set to. Warm dark (plum, amber), never flat black or gray.
+- `hero.js` draws the top (WebGL): damage smoke, healing light, the seam, the orbs and the two meters. Without WebGL the plain colors stay; with reduced motion it is one still picture.
+- `privacy.html` says what the Cloudflare visitor log and comments are used for. Change what is logged = change that page too.

@@ -120,13 +120,18 @@
     if (!S) return;
     if (S.beam) {
       g.save(); g.translate(S.me.x, S.me.y); g.rotate(S.ang); const L = W + H;
-      g.fillStyle = 'rgba(162,77,255,.55)'; g.fillRect(0, -40, L, 80); g.fillStyle = 'rgba(255,210,63,.75)'; g.fillRect(0, -22, L, 44); g.fillStyle = '#fff'; g.fillRect(0, -7, L, 14); g.restore();
+      const v = g.createLinearGradient(0, -46, 0, 46); [['0', 'rgba(162,77,255,0)'], ['.25', 'rgba(162,77,255,.75)'], ['.5', '#fff'], ['.75', 'rgba(255,200,63,.8)'], ['1', 'rgba(255,200,63,0)']].forEach(z => v.addColorStop(+z[0], z[1]));
+      g.fillStyle = v; g.fillRect(0, -46, L, 92); g.lineWidth = 4;
+      [['#d9b0ff', 0], ['#ffe58a', Math.PI]].forEach(z => { g.strokeStyle = z[0]; g.beginPath(); for (let i = 0; i < L; i += 8) g.lineTo(i, Math.sin(i / 26 - S.t * 16 + z[1]) * 24); g.stroke(); });
+      g.restore();
     }
     S.orbs.forEach(o => {
       const c = o.kind === 'heal' ? '#ffd23f' : '#a24dff';
       (o.hit || []).forEach(e => { g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(e.x, e.y); g.stroke(); });
-      g.globalAlpha = .28; g.fillStyle = c; g.beginPath(); g.arc(o.x, o.y, 26, 0, 7); g.fill(); g.globalAlpha = 1;
-      g.beginPath(); g.arc(o.x, o.y, 14, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(o.x - 4, o.y - 4, 5, 0, 7); g.fill();
+      const glow = g.createRadialGradient(o.x, o.y, 3, o.x, o.y, 46), heal = o.kind === 'heal';
+      glow.addColorStop(0, '#fff'); glow.addColorStop(.18, heal ? '#ffe27a' : '#cf9bff'); glow.addColorStop(.36, heal ? 'rgba(255,170,40,.55)' : 'rgba(140,50,255,.55)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = glow; g.beginPath(); g.arc(o.x, o.y, 46, 0, 7); g.fill();
+      g.strokeStyle = c; g.lineWidth = 2.5; for (let i = 0; i < 3; i++) { const a = S.t * 7 + i * 2.1; g.beginPath(); g.arc(o.x, o.y, 15 + i * 4, a, a + 1.5); g.stroke(); }
     });
     S.foes.forEach(f => {
       g.fillStyle = '#8d93a8'; g.strokeStyle = '#160b2c'; g.lineWidth = 3;

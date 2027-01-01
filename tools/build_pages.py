@@ -32,13 +32,14 @@ def head(t,d,b=''):
 <meta name="theme-color" content="#1e0c1b">
 <link rel="icon" href="{b}assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}site.css?v=3">
+<link rel="stylesheet" href="{b}site.css?v=4">
 </head>
 '''
 def foot(b=''):
   return f'''<footer class="wrap">
   <p>Made with love by fans. Awktober does not run this page. Overwatch and Moira belong to Blizzard Entertainment, who also don't run this page.</p>
   <p><a href="{b or './'}">Home</a> <a href="{b}privacy.html">Privacy</a> <a href="mailto:awktoberclips@gmail.com">Contact</a></p>
+  <p>Nothing you post on our channels is private. We read everything, and we look at who visits this site. <a href="{b}privacy.html">How that works</a></p>
   <p>© 2026 Awktober Clips</p>
 </footer>
 '''
@@ -58,8 +59,11 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 <a class="skip" href="#clips">Skip to clips</a>
 <div class="strip">FAN PAGE <span>made with love, not run by Awktober</span></div>
 <header class="hero">
-  <div class="side dmg" aria-hidden="true"><b>Damage</b></div>
-  <div class="side heal" aria-hidden="true"><b>Healing</b></div>
+  <div class="side dmg" aria-hidden="true"></div>
+  <div class="side heal" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="pow dmg" id="p-dmg" aria-hidden="true"><span>Damage</span><b>0</b><i><u></u></i><small>Tap the purple</small></div>
+  <div class="pow heal" id="p-heal" aria-hidden="true"><span>Healing</span><b>0</b><i><u></u></i><small>Tap the gold</small></div>
   <div class="hero-in">
     <h1>Awktober <span>Clips</span></h1>
     <div class="stage">
@@ -126,17 +130,31 @@ open('index.html','w').write(head('Awktober Clips (Fan Page)','A fan page for Aw
 </div></section>
 
 </main>
-{foot()}<script src="app.js?v=3" defer></script>
-<script src="game.js?v=3" defer></script>
+{foot()}<script src="hero.js?v=1" defer></script>
+<script src="app.js?v=3" defer></script>
+<script src="game.js?v=4" defer></script>
 </body>
 </html>
 ''')
 open('404.html','w').write(head('Page not found · Awktober Clips','That page is not here.','/')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>This page used Fade</h1><p>It was here a second ago. It is somewhere behind the enemy team now.</p><p><a class="btn gold" href="/">Back to the point</a></p></main>{foot('/')}</body></html>
 ''')
-open('privacy.html','w').write(head('Privacy · Awktober Clips','What this fan page keeps about you: nothing.')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>Privacy</h1>
+open('privacy.html','w').write(head('Privacy · Awktober Clips','What this fan page sees when you visit or comment, in plain words.')+f'''<body><div class="strip">FAN PAGE</div><main class="wrap legal"><h1>Privacy</h1>
 <p>Last updated December 31, 2026</p>
-<p>This is a fan page for the <a href="{TW}" target="_blank" rel="noopener">Awktober</a> Twitch stream. Awktober does not run it.</p>
-<h2>This website</h2><p>No accounts, no cookies of ours, no ads and no tracking. The little game runs on your device and sends nothing anywhere. The site is hosted by GitHub Pages behind Cloudflare, and both see your address the way any web host does. Clip pictures come from YouTube, and a clip only loads from YouTube when you press play. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> covers that part.</p>
-<h2>The clips</h2><p>Clips come from the public stream and public Twitch clips. If you are in one and want it gone, or if you are Awktober and just don't like it, write to <a href="mailto:awktoberclips@gmail.com">awktoberclips@gmail.com</a> and it comes down.</p>
+<p class="big">Nothing you post on our channels is private. We read everything. We probably won't use your comment for research, but we might, and either way you're somewhere in the matrix now.</p>
+<p>This comes from the fan page, not from <a href="{TW}" target="_blank" rel="noopener">Awktober</a>. Awktober doesn't run this page, doesn't see any of this from us and has nothing to do with the research part.</p>
+<h2>When you visit this site</h2>
+<p>We look at who visits. The site is on GitHub Pages, behind Cloudflare, and both log visits for security. Cloudflare's log has your IP address, country, browser, and which pages you opened and when.</p>
+<p>We read that log, 31 days back at most, to see what people like and who is trying to break in. We sort visits into kinds and look up which company's network they came from. We don't keep a copy of your address, unless we block it for trying to break in.</p>
+<p>No accounts, no cookies of ours, no ads. The game and the damage and healing numbers run on your device and send nothing anywhere.</p>
+<p>Clip pictures can come from YouTube, so Google can see that your browser asked for them. The video itself loads from YouTube only when you press play. That part is under Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+<h2 id="research">When you comment: research</h2>
+<p><b>What it covers.</b> Comments on Awktober Clips posts on YouTube and X, from December 31, 2026 on. Kind ones count as much as cruel ones. Awktober's own stream and chat are not part of it, and neither are emails to us.</p>
+<p><b>What happens today.</b> We read. Sometimes we take a screenshot of a comment to report it. No study is running, and we aren't collecting comments for one.</p>
+<p><b>What has to happen first.</b> One day this may turn into a cognitive science thesis about how people watch, laugh and argue together. Before that, a school's research board has to approve it or say it doesn't need approval, and the rules of the platform you wrote on have to allow it. If one of them says no, your words stay out.</p>
+<p><b>What a study would use.</b> What people say and do as a crowd, with the names taken off. If we ever want to show your words with your name on them, we ask you first. Everybody who opted out and everybody who says they're under 13 stays out.</p>
+<h2>How to get out</h2>
+<p>Delete your comment, or write to <a href="mailto:awktoberclips@gmail.com">awktoberclips@gmail.com</a> with your username and where you wrote it. You don't need a reason. Once the names are off we can't tell which words are yours, so sooner is better.</p>
+<p>We don't sell any of it, and we don't use it for ads.</p>
+<h2>The clips</h2><p>Clips come from the public stream and public Twitch clips. If you are in one and want it gone, or if you are Awktober and just don't like it, write to the same address and it comes down.</p>
 <h2>Changes</h2><p>If any of this changes, this page and the date above change too.</p></main>{foot()}</body></html>
 ''')

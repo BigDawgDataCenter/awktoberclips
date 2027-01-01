@@ -19,14 +19,17 @@
 <meta name="theme-color" content="#1e0c1b">
 <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#clips">Skip to clips</a>
 <div class="strip">FAN PAGE <span>made with love, not run by Awktober</span></div>
 <header class="hero">
-  <div class="side dmg" aria-hidden="true"><b>Damage</b></div>
-  <div class="side heal" aria-hidden="true"><b>Healing</b></div>
+  <div class="side dmg" aria-hidden="true"></div>
+  <div class="side heal" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="pow dmg" id="p-dmg" aria-hidden="true"><span>Damage</span><b>0</b><i><u></u></i><small>Tap the purple</small></div>
+  <div class="pow heal" id="p-heal" aria-hidden="true"><span>Healing</span><b>0</b><i><u></u></i><small>Tap the gold</small></div>
   <div class="hero-in">
     <h1>Awktober <span>Clips</span></h1>
     <div class="stage">
@@ -96,9 +99,11 @@
 <footer class="wrap">
   <p>Made with love by fans. Awktober does not run this page. Overwatch and Moira belong to Blizzard Entertainment, who also don't run this page.</p>
   <p><a href="./">Home</a> <a href="privacy.html">Privacy</a> <a href="mailto:awktoberclips@gmail.com">Contact</a></p>
+  <p>Nothing you post on our channels is private. We read everything, and we look at who visits this site. <a href="privacy.html">How that works</a></p>
   <p>© 2026 Awktober Clips</p>
 </footer>
+<script src="hero.js?v=1" defer></script>
 <script src="app.js?v=3" defer></script>
-<script src="game.js?v=3" defer></script>
+<script src="game.js?v=4" defer></script>
 </body>
 </html>
