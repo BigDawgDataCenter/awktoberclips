@@ -24,5 +24,9 @@ class Wall(unittest.TestCase):
     def test_feed_of_another_channel_is_refused(self):
         self.assertEqual(len(r.parse_feed(feed(r.CHANNEL))), 1)
         with self.assertRaises(ValueError): r.parse_feed(feed('UCsomebodyelse'))
+    def test_waiting_cover_is_used(self):
+        xml = feed(r.CHANNEL)
+        self.assertNotIn('cover', r.parse_feed(xml)[0])
+        self.assertEqual(r.parse_feed(xml.replace(b'clip0000001', b'ludS5BR4fuQ'))[0]['cover'], 'covers/ludS5BR4fuQ.jpg')
 
 if __name__ == '__main__': unittest.main()

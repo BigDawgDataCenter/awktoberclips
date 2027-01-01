@@ -18,6 +18,7 @@ failure stops the run so it shows up red on the Actions tab.
 """
 import datetime
 import json
+import os
 import re
 import time
 import urllib.error
@@ -25,6 +26,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNEL = 'UCOxxY7wX_K6uDIi5YooK3Fw'   # youtube.com/@AwktoberClips
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WALL, KEEP, MOST = 'clips.json', 60, 5
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015',
       'media': 'http://search.yahoo.com/mrss/'}
@@ -68,6 +70,8 @@ def parse_feed(xml_bytes):
                 'date': t.strftime('%Y-%m-%dT%H:%M:%SZ')}
         if BEST.search(words):
             clip['kind'] = 'best'
+        if os.path.exists(os.path.join(ROOT, 'covers', vid + '.jpg')):  # a cover put there before the clip went public
+            clip['cover'] = f'covers/{vid}.jpg'
         found.append(clip)
     return found
 
