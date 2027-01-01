@@ -9,6 +9,10 @@ the game when the title or a hashtag names one, and "kind": "best" for a Best of
 YouTube no longer shows publicly (taken down, set private or deleted). Entries edited by hand keep their fields.
 The file is rewritten only when something changed. Newest 60 kept.
 
+Careful with "gone": YouTube also refuses single checks (401, 403, 429) when it is annoyed with a data center. So nothing
+is dropped when the feed gave no answer, when a clip the feed just listed fails the same check, or when more than
+MOST clips would go at once. A feed that belongs to another channel stops the run.
+
 Limits: the feed lists the newest 15 uploads. A channel with no feed (404) counts as "nothing new"; any other
 failure stops the run so it shows up red on the Actions tab.
 """
@@ -21,7 +25,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNEL = 'UCOxxY7wX_K6uDIi5YooK3Fw'   # youtube.com/@AwktoberClips
-WALL, KEEP = 'clips.json', 60
+WALL, KEEP, MOST = 'clips.json', 60, 5
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015',
       'media': 'http://search.yahoo.com/mrss/'}
 GAMES = (('Deadlock', re.compile(r'\bdeadlock\b', re.I)),
@@ -47,8 +51,10 @@ def get(url, tries=3):
 
 def parse_feed(xml_bytes):
     """The uploads in a channel feed, as wall entries."""
-    found = []
-    for e in ET.fromstring(xml_bytes).findall('a:entry', NS):
+    found, entries = [], ET.fromstring(xml_bytes).findall('a:entry', NS)
+    if any(e.findtext('yt:channelId', '', NS) != CHANNEL for e in entries):
+        raise ValueError('This feed is not for channel ' + CHANNEL)
+    for e in entries:
         vid, title = e.findtext('yt:videoId', '', NS), (e.findtext('a:title', '', NS) or '').strip()
         about = e.findtext('media:group/media:description', '', NS) or ''
         if not re.fullmatch(r'[\w-]{11}', vid or '') or not title:
@@ -71,14 +77,20 @@ def merge(clips, found, public):
     clips = [c for c in clips if isinstance(c, dict) and c.get('id')]
     have, in_feed = {c['id'] for c in clips}, {c['id'] for c in found}
     added = [c for c in found if c['id'] not in have]
-    gone = [c['id'] for c in clips if c['id'] not in in_feed and not public(c['id'])]
+    old = [c['id'] for c in clips if c['id'] not in in_feed]
+    gone = []
+    if old and found and public(found[0]['id']):  # a clip that is surely public passes, so a "no" means no
+        gone = [i for i in old if not public(i)]
+        if len(gone) > MOST:
+            print('Not believed, kept all:', len(gone), 'clips looked gone at once')
+            gone = []
     clips = [c for c in clips if c['id'] not in gone] + added
     clips.sort(key=lambda c: str(c.get('date', '')), reverse=True)
     return clips[:KEEP], [c['id'] for c in added], gone
 
 
 def is_public(vid):
-    """False only when YouTube says the video is not publicly viewable; unsure keeps it."""
+    """False only when YouTube says the video is not publicly viewable; merge() decides whether to believe it."""
     try:
         get(f'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}', tries=1)
         return True
